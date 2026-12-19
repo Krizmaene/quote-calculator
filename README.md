@@ -1,16 +1,53 @@
-# React + Vite
+# Quote Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small web page where a salesperson picks products and quantities, sees a running total, and saves quotes to a list.
 
-Currently, two official plugins are available:
+**Live link:** https://quote-calculator-liart.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How to run
 
-## React Compiler
+```
+git clone https://github.com/Krizmaene/quote-calculator.git
+cd quote-calculator
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the link shown in the terminal (usually http://localhost:5173).
 
-## Expanding the ESLint configuration
+To run the tests for the discount rule:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+node --test src/utils/pricing.test.js
+```
+
+## Features
+
+- Pick quantities for each product and see line totals and a running total.
+- Orders of 100 or more units of one product get 10% off that line.
+- Save a quote and view saved quotes in a list (kept after refresh).
+
+## Decisions I made
+
+- **Discount is per line, not per order.** 60 notebooks plus 60 pens get no discount, because neither product reaches 100 on its own.
+- **The rule lives in one function** (`getLineTotal` in `src/utils/pricing.js`) with named constants, so it is easy to read, test, and change.
+- **Tests cover the edge:** 99 units (no discount) versus exactly 100 units (discount).
+- **Totals are calculated during render**, not stored in state, so they cannot go out of sync with the quantities.
+- **The input keeps the raw text**, and a helper turns it into a safe whole number. Negative, empty, or invalid input becomes 0.
+- **Saved quotes store a snapshot** of names, prices, and totals, so changing a price later does not rewrite old quotes.
+- **Save is disabled** when the quote is empty.
+- **Products are a hardcoded list** (`src/data/products.js`) to keep the exercise simple.
+- **Saved quotes use localStorage** through a small custom hook (`useLocalStorage`), so there is no backend to set up.
+
+## What I would do next
+
+- Move products and saved quotes to a real database (for example Supabase) so quotes are shared across devices and users.
+- Add customer name and notes to each quote, plus delete and edit for saved quotes.
+- Add component tests for the form and saved list, not only the pricing function.
+- Show the discount amount separately, and let the business change the discount rule without editing code.
+- Improve styling and accessibility (labels for inputs, keyboard focus).
+
+## Where AI helped
+
+- I used Claude to plan the structure, suggest the pricing function and tests, and draft the first version of the components.
+- I ran the app myself and checked the rules by hand: 5 units, 99 vs. 100 units, negative input, and two products at 60 units each.
