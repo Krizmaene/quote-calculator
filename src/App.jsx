@@ -46,67 +46,88 @@ export default function App() {
     setQuantities({})
   }
 
-  return (
-    <main>
-      <h1>Quote Calculator</h1>
+    return (
+    <main className="app">
+      <header className="app-header">
+        <h1>
+          <span className="title-dark">Quote</span>{' '}
+          <span className="title-light">Calculator</span>
+        </h1>
+        <p>Pick products and quantities, see a running total, and save quotes.</p>
+      </header>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Product</th>
-            <th>Price</th>
-            <th>Quantity</th>
-            <th>Line Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          {lines.map((line) => (
-            <tr key={line.id}>
-              <td>{line.name}</td>
-              <td>{formatPeso(line.price)}</td>
-              <td>
-                <input
-                  type="number"
-                  min="0"
-                  value={quantities[line.id] ?? ''}
-                  onChange={(e) => handleQuantityChange(line.id, e.target.value)}
-                />  
-              </td>
-              <td>
-                {formatPeso(line.total)}
-                {line.quantity >= 100 && ' (10% off)'}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="layout">
+        <section className="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Products</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Line Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lines.map((line) => (
+                <tr key={line.id}>
+                  <td>{line.name}</td>
+                  <td>{formatPeso(line.price)}</td>
+                  <td>
+                    <input
+                      type="number"
+                      min="0"
+                      placeholder="0"
+                      aria-label={`Quantity for ${line.name}`}
+                      value={quantities[line.id] ?? ''}
+                      onChange={(e) => handleQuantityChange(line.id, e.target.value)}
+                    />
+                  </td>
+                  <td>
+                    {formatPeso(line.total)}
+                    {line.quantity >= 100 && <small className="discount">10% off</small>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
 
-      <h2>Total: {formatPeso(grandTotal)}</h2>
-      <button onClick={handleSaveQuote} disabled={chosenLines.length === 0}>
-        Save quote
-      </button>
+        <aside className="saved-panel">
+          <div className="saved-inner">
+          <h2>Saved Quotes</h2>
+            <div className="saved-body">
+              {savedQuotes.length === 0 ? (
+                <p className="empty">No saved quotes yet.</p>
+              ) : (
+                <ul className="saved-list">
+                  {savedQuotes.map((quote) => (
+                    <li key={quote.id}>
+                      <strong>{new Date(quote.savedAt).toLocaleString()}</strong>
+                      <span className="saved-total">{formatPeso(quote.total)}</span>
+                      <ul>
+                        {quote.lines.map((line) => (
+                          <li key={line.name}>
+                            {line.name} x {line.quantity} = {formatPeso(line.total)}
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </aside>
+      </div>
 
-      <h2>Saved quotes</h2>
-      {savedQuotes.length === 0 ? (
-        <p>No saved quotes yet.</p>
-      ) : (
-        <ul>
-          {savedQuotes.map((quote) => (
-            <li key={quote.id}>
-              <strong>{new Date(quote.savedAt).toLocaleString()}</strong>
-              {' - '}
-              {formatPeso(quote.total)}
-              <ul>
-                {quote.lines.map((line) => (
-                  <li key={line.name}>
-                    {line.name} x {line.quantity} = {formatPeso(line.total)}
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      )}
+      <footer className="app-footer">
+        <h2 className="total">
+          Total: <span>{formatPeso(grandTotal)}</span>
+        </h2>
+        <button onClick={handleSaveQuote} disabled={chosenLines.length === 0}>
+          Save Quote
+        </button>
+      </footer>
     </main>
   )
 }

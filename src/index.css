@@ -1,0 +1,211 @@
+:root {
+  --navy: #1b365d;
+  --sky: #60c1e5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: var(--navy);
+  background: radial-gradient(circle at 0% 0%, var(--navy), var(--sky));
+  background-attachment: fixed;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.title-dark { color: var(--navy); }
+.title-light { color: var(--sky); }
+.app-header p {
+  margin: 8px 0 0;
+  color: var(--sky);
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 40px;
+}
+
+/* Table: ONE outer border on the wrapper, rounded corners.
+   Cells only draw inner lines, so there are no doubled outer borders. */
+.table-card {
+  border: 2px solid var(--navy);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--sky);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 12px 10px;
+  text-align: center;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+}
+th {
+  font-weight: 700;
+  font-size: 1.25rem;
+  height: 72px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+th:last-child,
+td:last-child {
+  border-right: none;
+}
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td input {
+  width: 100%;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  font-size: 1rem;
+  text-align: center;
+}
+td input::placeholder {
+  color: var(--navy);
+  opacity: 0.5;
+}
+td input:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.discount {
+  display: block;
+  font-weight: 600;
+}
+
+/* Saved quotes panel */
+.saved-panel {
+  position: relative;      /* its height now comes from the table, not its content */
+  min-height: 360px;
+  border-radius: 16px;
+  background: var(--navy);
+  color: var(--sky);
+  overflow: hidden;
+}
+.saved-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.saved-panel h2 {
+  margin: 0;
+  height: 72px;            /* same as the table header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--sky);
+  flex-shrink: 0;
+}
+.saved-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px;
+}
+.empty {
+  margin: 80px 0;
+  text-align: center;
+}
+.saved-list,
+.saved-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.saved-list > li {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(96, 193, 229, 0.3);
+}
+.saved-list > li:last-child {
+  border-bottom: none;
+}
+.saved-total {
+  display: block;
+  font-weight: 600;
+}
+.saved-list ul {
+  margin-top: 4px;
+  font-size: 0.875rem;
+}
+
+/* Footer */
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+.total {
+  margin: 0;
+  font-size: 2.25rem;
+}
+.total span {
+  color: var(--sky);
+}
+.app-footer button {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--sky);
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.app-footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Small screens: stack the panels */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .saved-panel {
+    height: 420px;
+  }
+  .app-footer {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
