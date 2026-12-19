@@ -52,8 +52,7 @@ input {
   gap: 40px;
 }
 
-/* Table: ONE outer border on the wrapper, rounded corners.
-   Cells only draw inner lines, so there are no doubled outer borders. */
+/* Table */
 .table-card {
   border: 2px solid var(--navy);
   border-radius: 16px;
@@ -112,7 +111,7 @@ td input:focus-visible {
 
 /* Saved quotes panel */
 .saved-panel {
-  position: relative;      /* its height now comes from the table, not its content */
+  position: relative;     
   min-height: 360px;
   border-radius: 16px;
   background: var(--navy);
@@ -127,7 +126,7 @@ td input:focus-visible {
 }
 .saved-panel h2 {
   margin: 0;
-  height: 72px;            /* same as the table header */
+  height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
